@@ -1,0 +1,55 @@
+@model PhoneBookApp.Models.Contact
+@{
+    ViewData["Title"] = "ایجاد مخاطب جدید";
+}
+
+<div class="container mt-4">
+    <h1 class="text-center mb-4">@ViewData["Title"]</h1>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <form asp-action="Create" method="post" enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Name" class="form-label"></label>
+                            <input asp-for="Name" class="form-control" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Mobile" class="form-label"></label>
+                            <input asp-for="Mobile" class="form-control" />
+                            <span asp-validation-for="Mobile" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="BirthDatePersian" class="form-label"></label>
+                            <input asp-for="BirthDatePersian" class="form-control" placeholder="1400/01/01" />
+                            <small class="form-text text-muted">فرمت: روز/ ماه / سال (مثال: 1400/01/01)</small>
+                            <small class="form-text text-muted">این فیلد اختیاری است</small>
+                            <span asp-validation-for="BirthDatePersian" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label for="imageFile" class="form-label">تصویر</label>
+                            <input type="file" name="imageFile" class="form-control" accept="image/*" />
+                            <small class="form-text text-muted">این فیلد اختیاری است</small>
+                        </div>
+
+                        <div class="form-group mt-4">
+                            <button type="submit" class="btn btn-primary">ذخیره</button>
+                            <a asp-action="Index" class="btn btn-secondary">لغو</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

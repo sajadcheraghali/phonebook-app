@@ -1,0 +1,66 @@
+@model PhoneBookApp.Models.Contact
+@{
+    ViewData["Title"] = "ویرایش مخاطب";
+}
+
+<div class="container mt-4">
+    <h1 class="text-center mb-4">@ViewData["Title"]</h1>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Name" class="form-label"></label>
+                            <input asp-for="Name" class="form-control" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Mobile" class="form-label"></label>
+                            <input asp-for="Mobile" class="form-control" />
+                            <span asp-validation-for="Mobile" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="BirthDatePersian" class="form-label"></label>
+                            <input asp-for="BirthDatePersian" class="form-control" placeholder="1400/01/01" />
+                            <small class="form-text text-muted">فرمت: سال/ماه/روز (مثال: 1400/01/01)</small>
+                            <span asp-validation-for="BirthDatePersian" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label for="imageFile" class="form-label">تصویر</label>
+                            <input type="file" name="imageFile" class="form-control" accept="image/*" />
+                            <small class="form-text text-muted">این فیلد اختیاری است. اگر تصویر جدید انتخاب شود، تصویر قبلی جایگزین می‌شود.</small>
+                        </div>
+
+                        @if (Model.Image != null)
+                        {
+                            <div class="form-group mb-3">
+                                <label class="form-label">تصویر فعلی</label>
+                                <div>
+                                    <img src="@Url.Action("GetImage", "Contacts", new { id = Model.Id })" 
+                                         class="rounded" width="100" height="100" alt="تصویر مخاطب" />
+                                </div>
+                            </div>
+                        }
+
+                        <div class="form-group mt-4">
+                            <button type="submit" class="btn btn-primary">ذخیره تغییرات</button>
+                            <a asp-action="Index" class="btn btn-secondary">لغو</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

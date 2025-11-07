@@ -1,0 +1,133 @@
+@model List<PhoneBookApp.Models.Contact>
+@{
+    ViewData["Title"] = "دفتر تلفن";
+    var searchModel = ViewBag.SearchModel as PhoneBookApp.Models.Contact ?? new PhoneBookApp.Models.Contact();
+}
+
+<div class="container mt-4">
+    <h1 class="text-center mb-4">دفتر تلفن</h1>
+
+    <!-- نمایش پیام‌ها -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- فرم جستجو -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="card-title">جستجو</h5>
+        </div>
+        <div class="card-body">
+            <form method="get" asp-action="Index">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label asp-for="@searchModel.Name" class="form-label">نام</label>
+                            <input asp-for="@searchModel.Name" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label asp-for="@searchModel.Mobile" class="form-label">شماره همراه</label>
+                            <input asp-for="@searchModel.Mobile" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label asp-for="@searchModel.BirthDateFromPersian" class="form-label">تاریخ تولد از (شمسی)</label>
+                            <input asp-for="@searchModel.BirthDateFromPersian" class="form-control" placeholder="1400/01/01" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label asp-for="@searchModel.BirthDateToPersian" class="form-label">تاریخ تولد تا (شمسی)</label>
+                            <input asp-for="@searchModel.BirthDateToPersian" class="form-control" placeholder="1402/12/29" />
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <button type="submit" class="btn btn-primary">جستجو</button>
+                    <a asp-action="Index" class="btn btn-secondary">پاک کردن</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- دکمه ایجاد جدید -->
+    <div class="mb-3">
+        <a asp-action="Create" class="btn btn-success">ایجاد مخاطب جدید</a>
+    </div>
+
+    <!-- جدول مخاطبین -->
+    <div class="card">
+        <div class="card-header">
+            <h5 class="card-title">لیست مخاطبین</h5>
+        </div>
+        <div class="card-body">
+            @if (Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>تصویر</th>
+                                <th>نام</th>
+                                <th>شماره همراه</th>
+                                <th>تاریخ تولد</th>
+                                <th>عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var contact in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        @if (contact.Image != null)
+                                        {
+                                            <img src="@Url.Action("GetImage", "Contacts", new { id = contact.Id })" 
+                                                 class="rounded-circle" width="50" height="50" alt="تصویر مخاطب" />
+                                        }
+                                        else
+                                        {
+                                            <img src="/images/default-avatar.png" 
+                                                 class="rounded-circle" width="50" height="50" alt="فاقد تصویر " />
+                                        }
+                                    </td>
+                                    <td>@contact.Name</td>
+                                    <td>@contact.Mobile</td>
+                                    <td>@contact.BirthDatePersian</td>
+                                    <td>
+                                        <a asp-action="Edit" asp-route-id="@contact.Id" class="btn btn-warning btn-sm">ویرایش</a>
+                                        <form asp-action="Delete" method="post" class="d-inline">
+                                            <input type="hidden" name="id" value="@contact.Id" />
+                                            <button type="submit" class="btn btn-danger btn-sm" 
+                                                    onclick="return confirm('آیا از حذف این مخاطب مطمئن هستید؟')">
+                                                حذف
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info">مخاطبی یافت نشد</div>
+            }
+        </div>
+    </div>
+</div>

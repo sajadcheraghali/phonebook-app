@@ -1,0 +1,37 @@
+@model PhoneBookApp.Models.Contact
+
+@{
+    ViewData["Title"] = "حذف مخاطب";
+}
+
+<div class="container mt-4">
+    <h2>حذف مخاطب</h2>
+    
+    <div class="alert alert-warning">
+        <h4>آیا از حذف این مخاطب اطمینان دارید؟</h4>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-6">
+            <dl class="row">
+                <dt class="col-sm-4">نام:</dt>
+                <dd class="col-sm-8">@Model.Name</dd>
+                
+                <dt class="col-sm-4">شماره همراه:</dt>
+                <dd class="col-sm-8">@Model.Mobile</dd>
+                
+                @if (!string.IsNullOrEmpty(Model.PersianBirthDate))
+                {
+                    <dt class="col-sm-4">تاریخ تولد:</dt>
+                    <dd class="col-sm-8">@Model.PersianBirthDate</dd>
+                }
+            </dl>
+            
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="Id" />
+                <button type="submit" class="btn btn-danger">حذف</button>
+                <a asp-action="Index" class="btn btn-secondary">لغو</a>
+            </form>
+        </div>
+    </div>
+</div>
